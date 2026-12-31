@@ -5,34 +5,64 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Araba kumandası</title>
 <style>
+:root{--zemin:#12161c;--yuzey:#1c222b;--tus:#28303b;--cizgi:#3a4452;--yazi:#f3f5f8;--soluk:#a3adbb;--sari:#f7c600;--mavi:#1479c9;--kirmizi:#cf2e2e;--yesil:#5fd38a}
 *{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;background:#14181f;color:#f2f4f7;font:16px system-ui,sans-serif;touch-action:none}
-body{display:flex;flex-direction:column;gap:10px;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
-header{display:flex;gap:10px;align-items:center}
-#durum{flex:1;font-size:15px;line-height:1.3;min-height:2.6em;display:flex;align-items:center}
-#pil{font-weight:600;white-space:nowrap}
-button{font:600 15px system-ui,sans-serif;color:#f2f4f7;background:#2a313d;border:0;border-radius:10px;min-height:46px;padding:6px 10px;touch-action:none}
-button.acik{background:#f5c400;color:#14181f}
-#baglan{background:#0a84d6;padding:6px 18px}
-#dur{background:#c62f2f}
-#tuslar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-main{flex:1;min-height:0;display:flex;gap:14px}
-.alan{position:relative;background:#1e242e;border-radius:18px;touch-action:none;overflow:hidden}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--zemin);color:var(--yazi);font:16px system-ui,sans-serif;touch-action:none}
+body{display:flex;flex-direction:column;gap:12px;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+header{display:grid;grid-template-columns:auto auto 1fr auto;gap:8px 14px;align-items:center}
+#durum{grid-column:1/-1;grid-row:2;font-size:16px;line-height:1.3;min-height:2.6em;display:flex;align-items:center}
+.bilgi{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--soluk);white-space:nowrap;font-variant-numeric:tabular-nums}
+.bilgi.var{color:var(--yesil)}.bilgi.az{color:#ff8f7a}
+button{font:600 14px system-ui,sans-serif;color:var(--yazi);background:var(--tus);border:0;border-radius:12px;min-height:60px;padding:6px 4px;touch-action:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative}
+button:active{background:var(--cizgi)}
+button.acik{background:var(--sari);color:#14181f}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#baglan{grid-column:4;min-height:44px;background:var(--mavi);padding:0 20px;font-size:16px}
+#baglan.kes{background:var(--tus)}
+#tuslar{display:grid;grid-template-columns:repeat(12,1fr);gap:8px}
+#tuslar button{grid-column:span 3}#tuslar .mod{grid-column:span 4}
+#tuslar #dur{grid-column:1/-1;min-height:52px;background:var(--kirmizi);font-size:20px;font-weight:700}
+#tuslar #dur:active{background:#a92323}
+kbd{display:none;position:absolute;top:4px;right:7px;font:600 12px system-ui,sans-serif;opacity:.75}
+body.kollu kbd{display:block}
+main{flex:1;min-height:0;display:flex;gap:12px}
+.alan{position:relative;background:var(--yuzey);border-radius:20px;touch-action:none;overflow:hidden}
 #yon{flex:1}#gaz{width:34%;max-width:210px}
-.alan span{position:absolute;color:#97a1b0;font-size:14px;pointer-events:none}
-.top{position:absolute;width:76px;height:76px;border-radius:50%;background:#f5c400;left:50%;top:50%;margin:-38px;pointer-events:none}
-@media(orientation:landscape){#tuslar{grid-template-columns:repeat(8,1fr)}button{font-size:13px;min-height:40px}#durum{min-height:0}}
+.alan b,.alan span,.ray{position:absolute;pointer-events:none}
+.alan b{left:14px;top:12px;font-size:14px;color:var(--soluk)}
+.alan span{font-size:14px;color:var(--soluk)}
+.alan .deger{right:14px;top:10px;font-size:17px;font-weight:700;color:var(--yazi);font-variant-numeric:tabular-nums}
+#gaz .deger{left:14px;right:auto;top:32px}
+.ray{background:var(--cizgi);border-radius:3px}
+#yon .ray{left:38px;right:38px;top:calc(50% - 2px);height:4px}
+#gaz .ray{top:64px;bottom:38px;left:calc(50% - 2px);width:4px}
+.top{position:absolute;width:76px;height:76px;border-radius:50%;background:var(--sari);left:50%;top:50%;margin:-38px;pointer-events:none}
+@media(orientation:landscape){
+body{gap:8px}
+header{grid-template-columns:1fr auto auto auto}#durum{grid-column:1;grid-row:1;min-height:0;font-size:15px}#baglan{min-height:38px}
+#tuslar{grid-template-columns:repeat(7,1fr) 1.5fr}
+#tuslar button,#tuslar .mod,#tuslar #dur{grid-column:auto;min-height:48px;font-size:13px;gap:1px}
+#tuslar #dur{font-size:18px}
+svg{width:19px;height:19px}
+#gaz .deger{left:auto;right:14px;top:10px}#gaz .ray{top:38px}
+}
 </style>
 </head>
 <body>
-<header><div id="durum" role="status">Hub'ı aç, sonra Bağlan'a bas.</div><div id="pil"></div><button id="baglan">Bağlan</button></header>
+<header><div id="durum" role="status">Hub'ı aç, sonra Bağlan'a bas.</div><div class="bilgi" id="kol">Kol yok</div><div class="bilgi" id="pil"></div><button id="baglan">Bağlan</button></header>
 <div id="tuslar">
-<button data-park="5">Sola park</button><button data-park="4">Sağa park</button><button data-park="3">Geri park</button><button data-park="6">Tara</button>
-<button id="oto">Otopilot</button><button id="yaris">Yarış</button><button id="far">Far</button><button id="dur">DUR</button>
+<button data-park="5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4v6a5 5 0 0 1-5 5H5M9 11l-4 4 4 4"/></svg>Sola park<kbd>◀</kbd></button>
+<button data-park="4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v6a5 5 0 0 0 5 5h9M15 11l4 4-4 4"/></svg>Sağa park<kbd>▶</kbd></button>
+<button data-park="3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M7 14l5 5 5-5"/></svg>Geri park<kbd>✕</kbd></button>
+<button data-park="6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v4h-4"/><circle cx="12" cy="12" r="1.5"/></svg>Tara</button>
+<button class="mod" id="oto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M3.5 10.5l6 .8M20.5 10.5l-6 .8M12 14.5V21"/></svg>Otopilot<kbd>△</kbd></button>
+<button class="mod" id="yaris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h14l-3 4.5 3 4.5H5"/></svg>Yarış<kbd>○</kbd></button>
+<button class="mod" id="far"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6a6 6 0 0 0 0 12c1.5 0 2-2 2-6s-.5-6-2-6zM17 8h4M17 12h4M17 16h4"/></svg>Far<kbd>□</kbd></button>
+<button id="dur">DUR</button>
 </div>
 <main>
-<div class="alan" id="yon"><span style="left:14px;top:50%">◀ sol</span><span style="right:14px;top:50%">sağ ▶</span><span style="left:14px;top:12px">Direksiyon</span><div class="top"></div></div>
-<div class="alan" id="gaz"><span style="left:14px;top:12px">İleri ▲</span><span style="left:14px;bottom:12px">Geri ▼</span><div class="top"></div></div>
+<div class="alan" id="yon"><b>Direksiyon</b><span class="deger">0</span><div class="ray"></div><div class="top"></div></div>
+<div class="alan" id="gaz"><b>Gaz</b><span class="deger">0</span><div class="ray"></div><div class="top"></div></div>
 </main>
 <script>
 "use strict";
@@ -40,6 +70,7 @@ const SERVIS = "c5f50001-8280-46da-89f4-6d8051e4aeef", KANAL = "c5f50002-8280-46
 const $ = s => document.querySelector(s), yaz = t => { $("#durum").textContent = t; };
 // park: 3 geri, 4 sağa, 5 sola, 6 tarama (araba.py ile aynı)
 const d = { gaz: 0, yon: 0, park: 0, oto: false, yaris: false, far: false };
+const p = { gaz: 0, yon: 0, hizli: 20, selektor: 0, kilit: true, eski: [], id: null }; // p: gerçek kol
 let cihaz = null, kanal = null, yaziyor = false, sonGonder = 0, basladi = false, kalan = "", calisti = 0, hata = "";
 
 function goster() {
@@ -47,31 +78,79 @@ function goster() {
   for (const a of ["oto", "yaris", "far"]) $("#" + a).classList.toggle("acik", d[a]);
 }
 function alan(id, eksen, ayarla) {
-  const el = $(id), top = el.querySelector(".top");
-  let parmak = null;
+  const el = $(id), top = el.querySelector(".top"), deger = el.querySelector(".deger");
+  let parmak = null, son = 0;
+  const ciz = v => { // v: -1..1, ekranda sağ / aşağı artı
+    son = v;
+    const yol = (eksen === "x" ? el.clientWidth : el.clientHeight) / 2 - 38, n = Math.round(Math.abs(v) * 100);
+    top.style.transform = v ? `translate${eksen.toUpperCase()}(${v * yol}px)` : "";
+    deger.textContent = !n ? "0" : (eksen === "x" ? (v < 0 ? "Sol " : "Sağ ") : (v < 0 ? "İleri " : "Geri ")) + n;
+  };
   const oynat = e => {
     const r = el.getBoundingClientRect();
     const boy = eksen === "x" ? r.width : r.height, yer = eksen === "x" ? e.clientX - r.left : e.clientY - r.top;
     let v = Math.max(-1, Math.min(1, (yer - boy / 2) / (boy / 2 - 38)));
-    top.style.transform = eksen === "x" ? `translateX(${v * (boy / 2 - 38)}px)` : `translateY(${v * (boy / 2 - 38)}px)`;
-    v = Math.round(v * 100);
-    ayarla(Math.abs(v) < 12 ? 0 : v);
+    if (Math.abs(v) < 0.12) v = 0;
+    ciz(v);
+    ayarla(Math.round(v * 100));
   };
-  const birak = e => { if (e && e.pointerId !== parmak) return; parmak = null; top.style.transform = ""; ayarla(0); };
+  const birak = e => { if (e && e.pointerId !== parmak) return; parmak = null; ciz(0); ayarla(0); };
   el.addEventListener("pointerdown", e => { if (parmak !== null) return; parmak = e.pointerId; try { el.setPointerCapture(parmak); } catch {} oynat(e); });
   el.addEventListener("pointermove", e => { if (e.pointerId === parmak) oynat(e); });
   for (const o of ["pointerup", "pointercancel", "lostpointercapture"]) el.addEventListener(o, birak);
-  return () => birak();
+  addEventListener("resize", () => ciz(son)); // telefon döndü: topu yeniden yerleştir
+  return { birak: () => birak(), kol: v => { if (parmak === null) ciz(v / 100); } };
 }
-const surdu = () => { if (d.park && (d.gaz || Math.abs(d.yon) > 30)) { d.park = 0; goster(); } }; // sürünce park iptal
-const birakYon = alan("#yon", "x", v => { d.yon = v; surdu(); });
-const birakGaz = alan("#gaz", "y", v => { d.gaz = v ? -v : 0; surdu(); });
-function durdur() { birakYon(); birakGaz(); d.park = 0; d.oto = d.yaris = false; goster(); }
+const surdu = () => { if (d.park && (d.gaz || p.gaz || Math.abs(d.yon || p.yon) > 30)) { d.park = 0; goster(); } }; // sürünce park iptal
+const yonAlan = alan("#yon", "x", v => { d.yon = v; surdu(); });
+const gazAlan = alan("#gaz", "y", v => { d.gaz = v ? -v : 0; surdu(); });
+function durdur() { yonAlan.birak(); gazAlan.birak(); d.park = 0; d.oto = d.yaris = false; p.gaz = p.yon = 0; p.kilit = true; goster(); }
 
-document.querySelectorAll("[data-park]").forEach(b => b.onclick = () => { const n = +b.dataset.park; d.park = d.park === n ? 0 : n; d.oto = false; goster(); });
-$("#oto").onclick = () => { d.oto = !d.oto; d.park = 0; goster(); };
-$("#yaris").onclick = () => { d.yaris = !d.yaris; goster(); };
-$("#far").onclick = () => { d.far = !d.far; goster(); };
+const parkSec = n => { d.park = d.park === n ? 0 : n; d.oto = false; goster(); };
+const otoSec = () => { d.oto = !d.oto; d.park = 0; goster(); };
+const yarisSec = () => { d.yaris = !d.yaris; goster(); };
+const farSec = () => { d.far = !d.far; goster(); };
+document.querySelectorAll("[data-park]").forEach(b => b.onclick = () => parkSec(+b.dataset.park));
+$("#oto").onclick = otoSec; $("#yaris").onclick = yarisSec; $("#far").onclick = farSec;
+
+// Gerçek kol (iPhone'a Bluetooth ile bağlı). Tuşlar kol.py ile aynı, yalnız OPTIONS = DUR.
+const KOL_TUS = {
+  0: () => parkSec(3), 1: yarisSec, 2: farSec, 3: otoSec,        // çarpı, daire, kare, üçgen
+  5: () => { p.selektor = Date.now(); }, 8: () => parkSec(6), 9: durdur, // R1, SHARE, OPTIONS
+  12: () => hizliSec(5), 13: () => hizliSec(-5), 14: () => parkSec(5), 15: () => parkSec(4), // yön tuşları
+};
+function hizliSec(n) { p.hizli = Math.max(0, Math.min(100, p.hizli + n)); yaz("Geri hızlı süre: " + p.hizli / 10 + " sn"); }
+function kolOku() {
+  let k = null;
+  try { k = [...(navigator.getGamepads ? navigator.getGamepads() : [])].find(x => x && x.connected); } catch {}
+  if (document.hidden) k = null; // arka planda eski değer takılı kalmasın
+  const et = $("#kol");
+  if (!k) {
+    if (p.id !== null) { p.id = null; durdur(); et.textContent = "Kol yok"; et.className = "bilgi"; document.body.classList.remove("kollu"); } // kol gitti: dur
+    return;
+  }
+  const bas = k.buttons.map(b => b.pressed);
+  if (p.id !== k.index) { p.id = k.index; p.kilit = true; p.eski = bas; const tamam = k.mapping === "standard"; et.className = tamam ? "bilgi var" : "bilgi az"; document.body.classList.toggle("kollu", tamam); }
+  et.textContent = k.mapping === "standard" ? "Kol bağlı" : "Kol tanınmadı";
+  if (k.mapping !== "standard") return; // tuş sırası bilinmiyor: sürme
+  bas.forEach((b, i) => { if (b && !p.eski[i] && KOL_TUS[i]) KOL_TUS[i](); });
+  p.eski = bas;
+  const tetik = i => k.buttons[i] ? k.buttons[i].value : 0;
+  let gaz = Math.round((tetik(7) - tetik(6)) * 100), yon = Math.round((k.axes[0] || 0) * 100);
+  if (Math.abs(gaz) < 8) gaz = 0;
+  if (Math.abs(yon) < 12) yon = 0;
+  if (p.kilit) { if (gaz || yon) return; p.kilit = false; } // DUR'dan sonra önce hepsini bırak
+  if (p.gaz !== gaz) gazAlan.kol(-gaz);
+  if (p.yon !== yon) yonAlan.kol(yon);
+  p.gaz = gaz; p.yon = yon;
+  surdu();
+}
+setInterval(kolOku, 25);
+
+// kolla sürerken ekrana dokunulmuyor: iPhone kendini kilitlemesin
+let uyanik = null;
+async function uyanikKal() { try { uyanik = await navigator.wakeLock.request("screen"); } catch { uyanik = null; } }
+document.addEventListener("visibilitychange", () => { if (!document.hidden && kanal) uyanikKal(); });
 $("#dur").onclick = durdur;
 document.addEventListener("visibilitychange", () => { if (document.hidden) durdur(); });
 document.addEventListener("contextmenu", e => e.preventDefault());
@@ -88,8 +167,8 @@ function pilYuzde(mv) {
 function satir(s) {
   s = s.trim();
   if (!s || /^M( -?\d+){4}$/.test(s)) return; // harita verisi: telefonda şimdilik kullanılmıyor
-  const p = s.match(/^Pil: (\d+) mV/);
-  if (p) { $("#pil").textContent = "Pil %" + pilYuzde(+p[1]); return; }
+  const mv = s.match(/^Pil: (\d+) mV/);
+  if (mv) { const y = pilYuzde(+mv[1]); $("#pil").textContent = "Pil %" + y; $("#pil").classList.toggle("az", y < 20); return; }
   const u = s.match(/kullanilan aci: (\d+)/);
   if (!u && !s.includes("SystemExit")) hata = s;
   yaz(u ? "Hazır, sürebilirsin. Açı " + u[1] : s);
@@ -111,10 +190,13 @@ function gelen(e) {
 }
 async function gonder() {
   if (!kanal || yaziyor) return;
+  kolOku();
   yaziyor = true;
   sonGonder = Date.now();
   const mod = d.park || (d.oto ? 1 : d.yaris ? 2 : 0);
-  const veri = new Uint8Array([6, d.gaz & 255, d.yon & 255, mod, d.far ? 100 : 0, 20]);
+  const gecen = Date.now() - p.selektor; // R1: iki kez yanıp söner
+  const isik = gecen < 600 ? (Math.floor(gecen / 150) % 2 ? 0 : 100) : d.far ? 100 : 0;
+  const veri = new Uint8Array([6, (d.gaz || p.gaz) & 255, (d.yon || p.yon) & 255, mod, isik, p.hizli]);
   try { await (kanal.writeValueWithResponse ? kanal.writeValueWithResponse(veri) : kanal.writeValue(veri)); }
   catch (h) { basladi = false; }
   yaziyor = false;
@@ -125,7 +207,8 @@ setInterval(() => {
   if (basladi && Date.now() - sonGonder > 1000) gonder();
 }, 200);
 
-function koptu() { kanal = null; basladi = false; durdur(); $("#baglan").textContent = "Bağlan"; $("#pil").textContent = ""; yaz("Bağlantı koptu. Yeniden Bağlan'a bas."); }
+const kesTusu = b => { $("#baglan").textContent = b ? "Kes" : "Bağlan"; $("#baglan").classList.toggle("kes", b); };
+function koptu() { kanal = null; basladi = false; durdur(); kesTusu(false); $("#pil").textContent = ""; if (uyanik) uyanik.release().catch(() => {}); yaz("Bağlantı koptu. Yeniden Bağlan'a bas."); }
 $("#baglan").onclick = async () => {
   if (kanal) { durdur(); cihaz.gatt.disconnect(); return; }
   if (!navigator.bluetooth) { yaz("Bu tarayıcı Bluetooth'a izin vermiyor. Sayfayı Bluefy'da aç."); return; }
@@ -139,11 +222,12 @@ $("#baglan").onclick = async () => {
     const k = await (await (await cihaz.gatt.connect()).getPrimaryService(SERVIS)).getCharacteristic(KANAL);
     kalan = ""; hata = ""; calisti = 0; kanal = k;
     yaz("Bağlı. Şimdi hub'ın orta tuşuna bas.");
-    $("#baglan").textContent = "Kes";
+    kesTusu(true);
+    uyanikKal();
     k.addEventListener("characteristicvaluechanged", gelen);
     await k.startNotifications();
   } catch (h) {
-    kanal = null; $("#baglan").textContent = "Bağlan";
+    kanal = null; kesTusu(false);
     yaz("Bağlanamadı: " + (h && h.message || h));
   }
 };
